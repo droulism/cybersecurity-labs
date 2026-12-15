@@ -1,0 +1,68 @@
+! VLAN Segmentation Lab: SW-ACCESS (Catalyst 2960, 24-port, layer 2 only) - STARTER TEMPLATE
+! IOS: <version from "show version">
+! These are the commands from the lab guide (steps 3 to 6 and 9c), not captured output.
+! When the lab is done, replace this whole file with your sanitized "show running-config".
+! NEVER commit real passwords or enable secrets. Use <REDACTED>.
+! If your 2960 has no Gi0/1, the uplink is Fa0/24 and the unused range is Fa0/2 - 23.
+!
+hostname SW-ACCESS
+no ip domain-lookup
+enable secret <REDACTED>
+service password-encryption
+banner motd # Authorized lab use only #
+vtp mode transparent
+!
+vlan 10
+ name STAFF
+vlan 20
+ name GUEST
+vlan 99
+ name MGMT
+vlan 999
+ name NATIVE-UNUSED
+!
+! --- Access port: Dell laptop (STAFF) ---
+interface FastEthernet0/1
+ description Dell laptop - STAFF
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ no shutdown
+!
+! --- Unused ports: shut down ---
+interface range FastEthernet0/2 - 24
+ switchport mode access
+ shutdown
+!
+! --- Trunk to SW-CORE ---
+interface GigabitEthernet0/1
+ description Trunk to SW-CORE
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,99
+ switchport nonegotiate
+ no shutdown
+!
+! --- Management ---
+interface vlan 1
+ shutdown
+interface vlan 99
+ ip address 192.168.99.3 255.255.255.0
+ no shutdown
+ip default-gateway 192.168.99.1
+!
+! --- Remote management only from STAFF and MGMT ---
+access-list 10 remark Who may manage this device
+access-list 10 permit 192.168.10.0 0.0.0.255
+access-list 10 permit 192.168.99.0 0.0.0.255
+!
+line console 0
+ password <REDACTED>
+ login
+ logging synchronous
+line vty 0 15
+ access-class 10 in
+ password <REDACTED>
+ login
+!
+end

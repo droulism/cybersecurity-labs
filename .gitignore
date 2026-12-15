@@ -1,0 +1,8 @@
+# Keep captures and secrets out of the public repo
+*.pcap
+*.pcapng
+*.cap
+*.evtx
+.env
+*.key
+*.pem

@@ -1,5 +1,5 @@
-! VLAN Segmentation Lab: SW-ACCESS (Catalyst 2960, 24-port, layer 2 only) - STARTER TEMPLATE
-! IOS: <version from "show version">
+! VLAN Segmentation Lab: SW-ACCESS (Catalyst 2960 WS-C2960-24PC-S, layer 2 only) - STARTER TEMPLATE
+! IOS: 15.0(2)SE11, C2960-LANLITEK9-M (LAN Lite)
 ! These are the commands from the lab guide (steps 3 to 6 and 9c), not captured output.
 ! When the lab is done, replace this whole file with your sanitized "show running-config".
 ! NEVER commit real passwords or enable secrets. Use <REDACTED>.

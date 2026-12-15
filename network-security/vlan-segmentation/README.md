@@ -17,7 +17,7 @@ Segment a flat lab network into separate VLANs on physical Cisco equipment so th
 |-----------|---------|
 | Router (R1) | Cisco 2800-series (<exact model, e.g. 2811>) running IOS <version> |
 | Core switch (SW-CORE) | Catalyst 2960X, 48-port (<exact model>) running IOS <version>, used as layer 2 only |
-| Access switch (SW-ACCESS) | Catalyst 2960, 24-port (<exact model>) running IOS <version>, layer 2 only |
+| Access switch (SW-ACCESS) | Catalyst 2960 WS-C2960-24PC-S running IOS 15.0(2)SE11 (LAN Lite, C2960-LANLITEK9-M), layer 2 only |
 | Staff host | Dell laptop, Windows <version>, VLAN 10 |
 | Guest host | Dell desktop, Windows <version>, VLAN 20 |
 | Console access | USB-to-RJ45 console cable, PuTTY (serial, 9600 8N1, no flow control) |

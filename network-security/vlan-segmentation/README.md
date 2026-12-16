@@ -15,7 +15,7 @@ Segment a flat lab network into separate VLANs on physical Cisco equipment so th
 
 | Component | Details |
 |-----------|---------|
-| Router (R1) | Cisco 2800-series (<exact model, e.g. 2811>) running IOS <version> |
+| Router (R1) | Cisco 2801 running IOS 15.1(4)M10 (C2801-ADVSECURITYK9-M) |
 | Core switch (SW-CORE) | Catalyst 2960X, 48-port (<exact model>) running IOS <version>, used as layer 2 only |
 | Access switch (SW-ACCESS) | Catalyst 2960 WS-C2960-24PC-S running IOS 15.0(2)SE11 (LAN Lite, C2960-LANLITEK9-M), layer 2 only |
 | Staff host | Dell laptop, Windows <version>, VLAN 10 |
@@ -38,7 +38,7 @@ Private lab-only ranges that exist only on the bench.
 
 | From | To | Mode |
 |------|----|------|
-| R1 Fa0/0 (Gi0/0 on a 2821/2851) | SW-CORE Gi1/0/48 | 802.1Q trunk, VLANs 10, 20, 99 |
+| R1 Fa0/0 | SW-CORE Gi1/0/48 | 802.1Q trunk, VLANs 10, 20, 99 |
 | SW-CORE Gi1/0/47 | SW-ACCESS Gi0/1 | 802.1Q trunk, VLANs 10, 20, 99 |
 | SW-ACCESS Fa0/1 | Dell laptop | Access, VLAN 10 |
 | SW-CORE Gi1/0/1 | Dell desktop | Access, VLAN 20 |

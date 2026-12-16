@@ -1,9 +1,8 @@
-! VLAN Segmentation Lab: R1 (Cisco 2800-series) - STARTER TEMPLATE
-! Model: <e.g. CISCO2811>  IOS: <12.4 or 15.1, from "show version">
+! VLAN Segmentation Lab: R1 (Cisco 2801) - STARTER TEMPLATE
+! Model: Cisco 2801  IOS: 15.1(4)M10, C2801-ADVSECURITYK9-M
 ! Router-on-a-stick: one physical link to the SW-CORE trunk, one subinterface per VLAN.
 ! These are the commands from the lab guide (steps 7 and 9), not captured output.
 ! When the lab is done, replace this whole file with your sanitized "show running-config".
-! If your LAN port is GigabitEthernet0/0 (2821/2851), use that instead of FastEthernet0/0.
 ! NEVER commit real passwords or enable secrets. Use <REDACTED>.
 !
 hostname R1

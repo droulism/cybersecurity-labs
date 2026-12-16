@@ -1,0 +1,52 @@
+! 802.1X NAC Lab: SW-CORE (Catalyst 2960-X 48-port, LAN Base) - STARTER TEMPLATE
+! IOS: <version from "show version">
+! These are the ADDITIONS to the VLAN segmentation lab config (guide steps 5 to 7), not captured output.
+! Base config, VLANs 10/20/99/999, trunks and management: ../../vlan-segmentation/configs/sw-core.txt
+! When the lab is done, replace this whole file with your sanitized "show running-config".
+! NEVER commit real passwords, enable secrets or the RADIUS key. Use <REDACTED>.
+! "show run" prints the RADIUS key as "key 7 ...": type 7 is reversible, redact it too.
+!
+vlan 30
+ name CONTRACTOR
+!
+! --- Local admin first, so aaa new-model can't lock you out ---
+username labadmin privilege 15 secret <REDACTED>
+!
+! --- AAA ---
+aaa new-model
+aaa authentication login default local
+aaa authentication dot1x default group radius
+aaa authorization network default group radius
+aaa accounting dot1x default start-stop group radius
+!
+radius server FREERADIUS
+ address ipv4 192.168.99.10 auth-port 1812 acct-port 1813
+ key <REDACTED>
+ip radius source-interface Vlan99
+!
+dot1x system-auth-control
+!
+! --- Desktop now hosts the FreeRADIUS VM: management VLAN ---
+interface GigabitEthernet1/0/1
+ description Dell desktop - FreeRADIUS VM host (MGMT)
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ no shutdown
+!
+! --- 802.1X port: Dell laptop ---
+interface GigabitEthernet1/0/10
+ description 802.1X port - Dell laptop
+ switchport mode access
+ switchport access vlan 20
+ authentication port-control auto
+ dot1x pae authenticator
+ dot1x timeout tx-period 10
+ spanning-tree portfast
+ no shutdown
+!
+! --- Trunks carry the new VLAN ---
+interface range GigabitEthernet1/0/47 - 48
+ switchport trunk allowed vlan 10,20,30,99
+!
+end

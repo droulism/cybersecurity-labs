@@ -1,0 +1,53 @@
+! 802.1X NAC Lab: R1 (Cisco 2801) - STARTER TEMPLATE
+! IOS: <version from "show version">
+! These are the ADDITIONS to the VLAN segmentation lab config (guide step 4), not captured output.
+! Base config, subinterfaces .10 .20 .99 and the original GUEST-IN: ../../vlan-segmentation/configs/r1.txt
+! When the lab is done, replace this whole file with your sanitized "show running-config".
+! NEVER commit real passwords or enable secrets. Use <REDACTED>.
+!
+! --- DHCP for the user VLANs (the laptop's VLAN now depends on who logs in) ---
+ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp excluded-address 192.168.20.1 192.168.20.9
+ip dhcp excluded-address 192.168.30.1 192.168.30.9
+!
+ip dhcp pool STAFF
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ip dhcp pool GUEST
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ip dhcp pool CONTRACTOR
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+!
+! --- Contractor policy: own VLAN, ping-only into STAFF, nothing into GUEST or MGMT ---
+ip access-list extended CONTRACTOR-IN
+ remark Allow DHCP requests to R1 (they come from 0.0.0.0)
+ permit udp any any eq bootps
+ remark Let replies to Staff-initiated traffic back through
+ permit icmp 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255 echo-reply
+ permit tcp 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255 established
+ remark Limited access: ping only into STAFF
+ permit icmp 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255 echo
+ remark Nothing else toward Staff, Guest or management
+ deny   ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255 log
+ deny   ip 192.168.30.0 0.0.0.255 192.168.20.0 0.0.0.255 log
+ deny   ip 192.168.30.0 0.0.0.255 192.168.99.0 0.0.0.255 log
+ remark Block Contractor from logging in to the router
+ deny   tcp 192.168.30.0 0.0.0.255 host 192.168.30.1 eq telnet log
+ deny   tcp 192.168.30.0 0.0.0.255 host 192.168.30.1 eq 22 log
+ remark Everything else from Contractor is allowed
+ permit ip 192.168.30.0 0.0.0.255 any
+!
+! --- Two lines added to the VLAN lab's GUEST-IN, by sequence number ---
+ip access-list extended GUEST-IN
+ 5 permit udp any any eq bootps
+ 45 deny ip 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255 log
+!
+interface FastEthernet0/0.30
+ description CONTRACTOR gateway
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ ip access-group CONTRACTOR-IN in
+!
+end

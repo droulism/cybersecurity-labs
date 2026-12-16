@@ -1,0 +1,35 @@
+# 802.1X NAC Lab: FreeRADIUS on Ubuntu Server 24.04 - STARTER TEMPLATE
+# FreeRADIUS version: <from "freeradius -v">
+# Only the parts changed from the package defaults (guide step 2). Config root: /etc/freeradius/3.0/
+# NEVER commit the shared secret or user passwords. Use <REDACTED>.
+
+# --- /etc/freeradius/3.0/clients.conf (appended) ---
+client SW-CORE {
+    ipaddr    = 192.168.99.2
+    secret    = <REDACTED>
+    shortname = sw-core
+}
+
+# --- /etc/freeradius/3.0/mods-config/files/authorize (top of file) ---
+employee    Cleartext-Password := "<REDACTED>"
+            Tunnel-Type = VLAN,
+            Tunnel-Medium-Type = IEEE-802,
+            Tunnel-Private-Group-Id = "10"
+
+contractor  Cleartext-Password := "<REDACTED>"
+            Tunnel-Type = VLAN,
+            Tunnel-Medium-Type = IEEE-802,
+            Tunnel-Private-Group-Id = "30"
+
+guest       Cleartext-Password := "<REDACTED>"
+            Tunnel-Type = VLAN,
+            Tunnel-Medium-Type = IEEE-802,
+            Tunnel-Private-Group-Id = "20"
+
+# --- /etc/freeradius/3.0/sites-available/inner-tunnel, post-auth section ---
+# Changed "if (0) {" to "if (1) {" in the block that replaces use_tunneled_reply,
+# so the VLAN attributes found inside the PEAP tunnel reach the switch.
+	if (1) {
+
+# --- /etc/freeradius/3.0/radiusd.conf, log section ---
+	auth = yes

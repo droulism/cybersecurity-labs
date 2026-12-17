@@ -1,0 +1,64 @@
+! VLAN Segmentation Lab: R1 (Cisco 2801) - STARTER TEMPLATE
+! Model: Cisco 2801  IOS: 15.1(4)M10, C2801-ADVSECURITYK9-M
+! Router-on-a-stick: one physical link to the SW-CORE trunk, one subinterface per VLAN.
+! These are the commands from the lab guide (steps 7 and 9), not captured output.
+! When the lab is done, replace this whole file with your sanitized "show running-config".
+! NEVER commit real passwords or enable secrets. Use <REDACTED>.
+!
+hostname R1
+no ip domain-lookup
+enable secret <REDACTED>
+service password-encryption
+banner motd # Authorized lab use only #
+!
+interface FastEthernet0/0
+ description Trunk to SW-CORE Gi1/0/48
+ no ip address
+ no shutdown
+!
+interface FastEthernet0/0.10
+ description STAFF gateway
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface FastEthernet0/0.20
+ description GUEST gateway
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ ip access-group GUEST-IN in
+!
+interface FastEthernet0/0.99
+ description MGMT gateway
+ encapsulation dot1Q 99
+ ip address 192.168.99.1 255.255.255.0
+!
+! --- Policy: STAFF may reach GUEST; GUEST may only reply to STAFF; GUEST never reaches MGMT ---
+ip access-list extended GUEST-IN
+ remark Let replies to Staff-initiated traffic back through
+ permit icmp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 echo-reply
+ permit tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 established
+ remark Block Guest from starting anything toward Staff
+ deny   ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 log
+ remark Block Guest from the management VLAN
+ deny   ip 192.168.20.0 0.0.0.255 192.168.99.0 0.0.0.255 log
+ remark Block Guest from logging in to the router
+ deny   tcp 192.168.20.0 0.0.0.255 host 192.168.20.1 eq telnet log
+ deny   tcp 192.168.20.0 0.0.0.255 host 192.168.20.1 eq 22 log
+ remark Everything else from Guest is allowed
+ permit ip 192.168.20.0 0.0.0.255 any
+!
+! --- Remote management only from STAFF and MGMT ---
+access-list 10 remark Who may manage this device
+access-list 10 permit 192.168.10.0 0.0.0.255
+access-list 10 permit 192.168.99.0 0.0.0.255
+!
+line console 0
+ password <REDACTED>
+ login
+ logging synchronous
+line vty 0 4
+ access-class 10 in
+ password <REDACTED>
+ login
+!
+end

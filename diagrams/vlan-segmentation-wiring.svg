@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#1f2937">VLAN segmentation lab: wiring</text>
+  <text x="40" y="76" font-size="15" fill="#4b5563">4 Ethernet cables. Trunks carry VLANs 10, 20, 99 (native 999). Console cable moves between devices one at a time.</text>
+
+  <!-- R1 -->
+  <rect x="420" y="110" width="360" height="110" rx="10" fill="#e8f0f7" stroke="#2c5d87" stroke-width="2"/>
+  <text x="440" y="140" font-size="19" font-weight="700" fill="#1f2937">R1: Cisco 2800-series router</text>
+  <text x="440" y="162" font-size="14" fill="#4b5563">Router-on-a-stick: Fa0/0.10 / .20 / .99</text>
+  <text x="440" y="182" font-size="14" fill="#4b5563">Gateways 192.168.10.1, .20.1, .99.1</text>
+  <text x="440" y="202" font-size="14" fill="#4b5563">ACL GUEST-IN inbound on Fa0/0.20</text>
+  <rect x="575" y="208" width="50" height="24" rx="4" fill="#2c5d87"/>
+  <text x="600" y="225" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">FE0/0</text>
+
+  <!-- SW-CORE -->
+  <rect x="300" y="340" width="600" height="110" rx="10" fill="#eef6ee" stroke="#2f7a3c" stroke-width="2"/>
+  <text x="320" y="372" font-size="19" font-weight="700" fill="#1f2937">SW-CORE: Catalyst 2960-X, 48-port (layer 2)</text>
+  <text x="320" y="394" font-size="14" fill="#4b5563">Management SVI VLAN 99: 192.168.99.2</text>
+  <rect x="310" y="326" width="80" height="24" rx="4" fill="#2f7a3c"/>
+  <text x="350" y="343" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Gi1/0/1</text>
+  <rect x="770" y="326" width="90" height="24" rx="4" fill="#2f7a3c"/>
+  <text x="815" y="343" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Gi1/0/48</text>
+  <rect x="770" y="438" width="90" height="24" rx="4" fill="#2f7a3c"/>
+  <text x="815" y="455" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Gi1/0/47</text>
+  <text x="320" y="436" font-size="13" fill="#6b7280">Port 1 = top row, first data port (right of MGMT/CONSOLE)</text>
+
+  <!-- SW-ACCESS -->
+  <rect x="560" y="570" width="560" height="110" rx="10" fill="#eef6ee" stroke="#2f7a3c" stroke-width="2"/>
+  <text x="580" y="602" font-size="19" font-weight="700" fill="#1f2937">SW-ACCESS: Catalyst 2960 24PC-S (LAN Lite)</text>
+  <text x="580" y="624" font-size="14" fill="#4b5563">Management SVI VLAN 99: 192.168.99.3</text>
+  <text x="580" y="646" font-size="13" fill="#6b7280">Gi0/1 = far-right copper port under SFP slot 1; Fa0/1 = top-left port (1X)</text>
+  <rect x="770" y="556" width="90" height="24" rx="4" fill="#2f7a3c"/>
+  <text x="815" y="573" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Gi0/1</text>
+  <rect x="570" y="668" width="70" height="24" rx="4" fill="#2f7a3c"/>
+  <text x="605" y="685" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Fa0/1</text>
+
+  <!-- Desktop -->
+  <rect x="60" y="560" width="300" height="100" rx="10" fill="#fdf3e6" stroke="#b26b00" stroke-width="2"/>
+  <text x="80" y="592" font-size="18" font-weight="700" fill="#1f2937">Dell desktop: GUEST</text>
+  <text x="80" y="614" font-size="14" fill="#4b5563">VLAN 20, 192.168.20.10/24</text>
+  <text x="80" y="634" font-size="14" fill="#4b5563">Gateway 192.168.20.1</text>
+
+  <!-- Laptop -->
+  <rect x="160" y="700" width="380" height="50" rx="10" fill="#e9eefb" stroke="#3b5bdb" stroke-width="2"/>
+  <text x="180" y="725" font-size="17" font-weight="700" fill="#1f2937">Dell laptop: STAFF</text>
+  <text x="180" y="743" font-size="13" fill="#4b5563">VLAN 10, 192.168.10.10/24, gw 192.168.10.1 · runs PuTTY</text>
+
+  <!-- Cables -->
+  <!-- 1 trunk R1-core -->
+  <path d="M600 232 L600 290 L815 290 L815 326" fill="none" stroke="#7c3aed" stroke-width="5"/>
+    <text x="660" y="282" font-size="14" font-weight="700" fill="#7c3aed">Cable 1: trunk</text>
+  <!-- 2 trunk core-access -->
+  <path d="M815 462 L815 556" fill="none" stroke="#7c3aed" stroke-width="5"/>
+  <rect x="826" y="498" width="140" height="22" rx="4" fill="#fff"/>
+  <text x="832" y="514" font-size="14" font-weight="700" fill="#7c3aed">Cable 2: trunk</text>
+  <!-- 3 access laptop -->
+  <path d="M605 692 L605 725 L540 725" fill="none" stroke="#3b5bdb" stroke-width="5"/>
+  <text x="614" y="718" font-size="14" font-weight="700" fill="#3b5bdb">Cable 3: access VLAN 10</text>
+  <!-- 4 access desktop -->
+  <path d="M350 326 L350 300 L210 300 L210 560" fill="none" stroke="#b26b00" stroke-width="5"/>
+  <text x="220" y="490" font-size="14" font-weight="700" fill="#b26b00">Cable 4: access VLAN 20</text>
+
+  <!-- legend -->
+  <g transform="translate(880,110)">
+    <rect width="290" height="170" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+    <text x="14" y="26" font-size="15" font-weight="700" fill="#1f2937">Key</text>
+    <line x1="14" y1="48" x2="54" y2="48" stroke="#7c3aed" stroke-width="5"/><text x="64" y="53" font-size="13" fill="#374151">802.1Q trunk (10, 20, 99)</text>
+    <line x1="14" y1="74" x2="54" y2="74" stroke="#3b5bdb" stroke-width="5"/><text x="64" y="79" font-size="13" fill="#374151">Access port, VLAN 10 STAFF</text>
+    <line x1="14" y1="100" x2="54" y2="100" stroke="#b26b00" stroke-width="5"/><text x="64" y="105" font-size="13" fill="#374151">Access port, VLAN 20 GUEST</text>
+    <line x1="14" y1="126" x2="54" y2="126" stroke="#6b7280" stroke-width="3" stroke-dasharray="6 5"/><text x="64" y="131" font-size="13" fill="#374151">Console: laptop USB to the</text>
+    <text x="64" y="150" font-size="13" fill="#374151">CONSOLE port being configured</text>
+  </g>
+</svg>
